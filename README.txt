@@ -7,3 +7,5 @@ Graphiten 1.0.0 — минималистичный редактор замето
 Установка: ./install-local.sh  (пункт меню + команда в ~/.local, как обычная установка)
 Исходники: usr-share-graphiten/main.py
 Установка в ~/.local не трогает системные пути; см. install-local.sh.
+
+Лицензия: GPL-3.0-only (GNU GPL v3), см. LICENSE.
