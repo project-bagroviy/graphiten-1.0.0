@@ -1,21 +1,9 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""Темы оформления: глобальные CSS-стили, цветовые схемы, применение на лету.
-
-CSS применяется глобально через
-Gtk.StyleContext.add_provider_for_display() с приоритетом APPLICATION,
-поэтому перекрашивается всё окно: фон, панели, заголовки, текст.
-"""
-
 import gi
-
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-
 from gi.repository import Adw, Gdk, Gtk
-
 THEME_ORDER = ["graphite", "midnight", "chocolate", "light"]
-
 THEMES = {
     "graphite": {
         "name": "Graphite",
@@ -94,7 +82,6 @@ textview text selection { background-color: #d4dbe6; color: #38362f; }
 """,
     },
 }
-
 BASE_CSS = """
 .navigation-sidebar row {
     padding: 4px 8px;
@@ -109,31 +96,21 @@ BASE_CSS = """
 .sidebar-pane scrolledwindow { background-color: transparent; }
 .editor-pane scrolledwindow { background-color: transparent; }
 .editor-pane textview { background-color: transparent; }
-
 /* Шапка: панель, кнопки и иконки остаются нативными и кликабельными */
 headerbar.titlebar button { min-width: 28px; min-height: 28px; }
 window .title-3 { font-weight: 700; }
 """
-
-
 def _escape_css_string(value):
     return value.replace("\\", "\\\\").replace('"', '\\"')
-
-
 def font_css(family, size):
     return 'textview { font-family: "%s"; font-size: %dpt; }\n' % (
         _escape_css_string(family),
         int(size),
     )
-
-
 class ThemeManager:
-    """Применяет цветовую схему, глобальную CSS-тему и шрифт одним провайдером."""
-
     def __init__(self):
         self.style = Adw.StyleManager.get_default()
         self.provider = None
-
     def apply(self, theme_id, font_family="Sans", font_size=13):
         display = Gdk.Display.get_default()
         if display is None:

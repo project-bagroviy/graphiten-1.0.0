@@ -1,19 +1,11 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""Настройки приложения. Хранятся в ~/.config/mogged_notes/settings.json."""
-
 import json
 import os
 import sys
-
 import gi
-
 gi.require_version("PangoCairo", "1.0")
-
 from gi.repository import GObject, PangoCairo
-
 SETTINGS_PATH = os.path.expanduser("~/.config/mogged_notes/settings.json")
-
 DEFAULTS = {
     "theme": "graphite",
     "font_family": "Sans",
@@ -24,15 +16,11 @@ DEFAULTS = {
     "editor_margins": True,
     "highlight_current_line": False,
 }
-
 VALID_THEMES = {"graphite", "midnight", "chocolate", "light"}
 VALID_WIDTHS = {"narrow", "medium", "wide"}
 FONT_MIN, FONT_MAX = 10, 24
-
-
 class Settings(GObject.Object):
     __gtype_name__ = "MoggedSettings"
-
     theme = GObject.Property(type=str, default="graphite")
     font_family = GObject.Property(type=str, default="Sans")
     font_size = GObject.Property(type=int, default=13)
@@ -41,12 +29,10 @@ class Settings(GObject.Object):
     editor_width = GObject.Property(type=str, default="wide")
     editor_margins = GObject.Property(type=bool, default=True)
     highlight_current_line = GObject.Property(type=bool, default=False)
-
     def __init__(self):
         super().__init__()
         self.path = SETTINGS_PATH
         self.load()
-
     def load(self):
         data = {}
         try:
@@ -56,43 +42,34 @@ class Settings(GObject.Object):
             data = {}
         if not isinstance(data, dict):
             data = {}
-
         theme = data.get("theme", DEFAULTS["theme"])
         if theme not in VALID_THEMES:
             theme = DEFAULTS["theme"]
-
         family = str(data.get("font_family", DEFAULTS["font_family"])).strip()
         if not family:
             family = DEFAULTS["font_family"]
-
         try:
             size = int(data.get("font_size", DEFAULTS["font_size"]))
         except (TypeError, ValueError):
             size = DEFAULTS["font_size"]
         size = max(FONT_MIN, min(FONT_MAX, size))
-
         position = data.get("sidebar_position", DEFAULTS["sidebar_position"])
         if position not in ("left", "right"):
             position = DEFAULTS["sidebar_position"]
-
         toolbar = data.get("show_toolbar", DEFAULTS["show_toolbar"])
         if not isinstance(toolbar, bool):
             toolbar = DEFAULTS["show_toolbar"]
-
         width = data.get("editor_width", DEFAULTS["editor_width"])
         if width not in VALID_WIDTHS:
             width = DEFAULTS["editor_width"]
-
         margins = data.get("editor_margins", DEFAULTS["editor_margins"])
         if not isinstance(margins, bool):
             margins = DEFAULTS["editor_margins"]
-
         highlight = data.get(
             "highlight_current_line", DEFAULTS["highlight_current_line"]
         )
         if not isinstance(highlight, bool):
             highlight = DEFAULTS["highlight_current_line"]
-
         self.theme = theme
         self.font_family = family
         self.font_size = size
@@ -101,7 +78,6 @@ class Settings(GObject.Object):
         self.editor_width = width
         self.editor_margins = margins
         self.highlight_current_line = highlight
-
     def save(self):
         data = {
             "theme": self.theme,
@@ -119,10 +95,7 @@ class Settings(GObject.Object):
                 json.dump(data, fh, ensure_ascii=False, indent=2)
         except OSError as exc:
             print(f"Не удалось сохранить настройки: {exc}", file=sys.stderr)
-
-
 def list_fonts():
-    """Список имён системных шрифтов (семейства Pango), отсортированный."""
     families = set()
     try:
         font_map = PangoCairo.FontMap.get_default()
