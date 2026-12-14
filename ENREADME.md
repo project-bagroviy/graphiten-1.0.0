@@ -40,6 +40,49 @@ No network, no accounts, no fuss: the note list on the left, the text on the rig
 What it does not have (on purpose): clouds, sync, plugins, Markdown markup in
 the editor, search, tabs. It is "a plain simple text editor for notes".
 
+## Inventory
+
+A snapshot of what 1.0.0 has. This is a minimalist editor: "✓" — done and
+checked, "◑" — present with a caveat, "✗" — absent on purpose.
+
+### Present and polished
+
+- ✓ **List and editor:** note list on the left, text on the right; one window,
+  no tabs.
+- ✓ **Notes:** `.md`/`.txt` in `~/.local/share/graphiten/`; create, delete,
+  rename in the header, autosave.
+- ✓ **4 themes:** Graphite, Midnight, Chocolate, Light; live switching.
+- ✓ **Settings:** theme, font and size, sidebar side, column width, margins,
+  toolbar, current-line highlight; install into GNOME.
+- ✓ **PDF export** via `Gtk.PrintOperation`.
+- ✓ **Launch:** `./run.sh` (data next to it), `./install-local.sh`, wrapper
+  `/usr/bin/graphiten`; entry and icon `io.graphiten.notes.*`.
+- ✓ **Data:** plain `.md`/`.txt` files that any editor can open.
+- ✓ **Code quality:** 0 `except Exception`, 3 source files (~1288 lines),
+  critical comments (2, EN), SPDX, GPL-3.0-only.
+- ✓ **Checks:** `py_compile`, headless run, `bash -n` on scripts.
+
+### Present with a caveat
+
+- ◑ **Writes are not atomic:** `save_current()` writes the file directly
+  (`open('w')`); an interrupted write can leave a truncated file. No backup on
+  start and no symlink protection at this point of history (added in 1.2.3).
+- ◑ **Save errors** — a message to stderr (`print(..., file=sys.stderr)`), no
+  dialog and no toast.
+- ◑ **No test suite** — it did not exist at this point of history (28/28 in the
+  advanced branch); checks are a manual run + compile.
+- ◑ **Autosave** — on a timer (5 s) and on window close.
+- ◑ **Only 4 themes**, no "system" one (1.2.3 has 10).
+- ◑ **No `.md` markup viewer** and no Markdown editor at all.
+
+### Not present (on purpose)
+
+- ✗ Cloud, accounts, telemetry, sync.
+- ✗ Plugins, encryption, full-text search.
+- ✗ Tabs, multi-document UI.
+- ✗ Markdown markup, file viewer, note menu (added in 1.2.3).
+- ✗ "Details"/"Rename" dialogs (in 1.0.0 renaming happens in the header).
+
 ## Requirements
 
 - Debian/Ubuntu or another distro with GTK 4 and Libadwaita
