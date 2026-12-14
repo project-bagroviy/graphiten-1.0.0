@@ -1,5 +1,7 @@
 # Graphiten 1.0.0
 
+> **Экспериментально.** Проект в разработке: поведение и структура могут меняться без предупреждения.
+
 Минималистичный редактор заметок для GNOME: GTK 4 + Libadwaita, Python 3.
 Ни сети, ни аккаунтов, ни лишних движений: список заметок слева, текст справа.
 
@@ -13,8 +15,8 @@
 - **Список и заметка.** Слева — список файлов, справа — редактор. Никаких
   вкладок, панелей и настроек на каждом шагу.
 - **Локальные данные.** Заметки — обычные `.md`/`.txt` в
-  `~/.local/share/mogged_notes/`; настройки —
-  `~/.config/mogged_notes/settings.json`. Всё можно открыть любым редактором.
+  `~/.local/share/graphiten/`; настройки —
+  `~/.config/graphiten/settings.json`. Всё можно открыть любым редактором.
 - **4 темы.** Graphite, Midnight, Chocolate, Light.
 - **Немного настроек.** Тема, шрифт и размер, сторона сайдбара, ширина
   колонки текста, отступы, панель инструментов, подсветка строки, установка
@@ -52,7 +54,7 @@ sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1
 ```
 
 Системная обёртка (`usr-bin/graphiten`) — для установки в `/usr/bin` и
-`/usr/share/mogged-notes/`; она выставляет `GRAPHITEN_INSTALLED=1`.
+`/usr/share/graphiten/`; она выставляет `GRAPHITEN_INSTALLED=1`.
 
 ## Горячие клавиши
 
@@ -70,10 +72,10 @@ sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1
 
 | Путь | Что |
 |---|---|
-| `~/.local/share/mogged_notes/` | Заметки (`.md`, `.txt`) |
-| `~/.config/mogged_notes/settings.json` | Настройки |
+| `~/.local/share/graphiten/` | Заметки (`.md`, `.txt`) |
+| `~/.config/graphiten/settings.json` | Настройки |
 | `~/.local/bin/graphiten` | Команда запуска (после установки) |
-| `~/.local/share/applications/io.mogged.notes.desktop` | Ярлык меню |
+| `~/.local/share/applications/io.graphiten.notes.desktop` | Ярлык меню |
 
 ## Структура
 
@@ -85,8 +87,8 @@ Graphiten 1.0.0/
 ├── install-local.sh             ← установка в ~/.local
 ├── usr-bin/graphiten            ← обёртка /usr/bin/graphiten
 ├── usr-share-applications/
-│   └── io.mogged.notes.desktop  ← ярлык меню
-└── usr-share-mogged-notes/
+│   └── io.graphiten.notes.desktop  ← ярлык меню
+└── usr-share-graphiten/
     ├── main.py                  ← окно, список, редактор, настройки, PDF
     ├── settings.py              ← настройки (JSON)
     └── themes.py                ← 4 темы + CSS

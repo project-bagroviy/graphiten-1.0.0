@@ -26,10 +26,10 @@ except ImportError:
         return False, "Установщик недоступен"
     def is_installed():
         return False
-APP_ID = "io.mogged.notes"
+APP_ID = "io.graphiten.notes"
 APP_NAME = "Graphiten"
 SIDEBAR_NAME = "Мои заметки"
-NOTES_DIR = os.path.expanduser("~/.local/share/mogged_notes")
+NOTES_DIR = os.path.expanduser("~/.local/share/graphiten")
 MAX_TITLE = 60
 AUTOSAVE_SECONDS = 5
 PRINT_MARGIN = 40
@@ -56,7 +56,7 @@ def derive_snippet(text: str) -> str:
             return line
     return ""
 class Note(GObject.Object):
-    __gtype_name__ = "MoggedNote"
+    __gtype_name__ = "GraphitenNote"
     filename = GObject.Property(type=str, default="")
     title = GObject.Property(type=str, default="Без названия")
     snippet = GObject.Property(type=str, default="")
@@ -272,7 +272,7 @@ class NotesApplication(Adw.Application):
         if not os.environ.get("GRAPHITEN_INSTALLED"):
             return
         marker = os.path.expanduser(
-            "~/.config/mogged_notes/.desktop_shortcut_done"
+            "~/.config/graphiten/.desktop_shortcut_done"
         )
         if os.path.exists(marker):
             return
@@ -281,8 +281,8 @@ class NotesApplication(Adw.Application):
         )
         if not desktop_dir or not os.path.isdir(desktop_dir):
             return
-        target = os.path.join(desktop_dir, "io.mogged.notes.desktop")
-        source = "/usr/share/applications/io.mogged.notes.desktop"
+        target = os.path.join(desktop_dir, "io.graphiten.notes.desktop")
+        source = "/usr/share/applications/io.graphiten.notes.desktop"
         if not os.path.exists(source):
             return
         if os.path.exists(target):
@@ -750,7 +750,7 @@ class NotesApplication(Adw.Application):
         browse_button.connect("clicked", self.on_open_notes_dir)
         browse_row = Adw.ActionRow(
             title="Папка заметок",
-            subtitle="~/.local/share/mogged_notes",
+            subtitle="~/.local/share/graphiten",
         )
         browse_row.add_suffix(browse_button)
         browse_row.set_activatable_widget(browse_button)

@@ -5,7 +5,7 @@ import sys
 import gi
 gi.require_version("PangoCairo", "1.0")
 from gi.repository import GObject, PangoCairo
-SETTINGS_PATH = os.path.expanduser("~/.config/mogged_notes/settings.json")
+SETTINGS_PATH = os.path.expanduser("~/.config/graphiten/settings.json")
 DEFAULTS = {
     "theme": "graphite",
     "font_family": "Sans",
@@ -20,7 +20,7 @@ VALID_THEMES = {"graphite", "midnight", "chocolate", "light"}
 VALID_WIDTHS = {"narrow", "medium", "wide"}
 FONT_MIN, FONT_MAX = 10, 24
 class Settings(GObject.Object):
-    __gtype_name__ = "MoggedSettings"
+    __gtype_name__ = "GraphitenSettings"
     theme = GObject.Property(type=str, default="graphite")
     font_family = GObject.Property(type=str, default="Sans")
     font_size = GObject.Property(type=int, default=13)

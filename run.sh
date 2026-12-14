@@ -5,4 +5,4 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$HERE/data" "$HERE/config" "$HERE/cache"
 export GRAPHITEN_HOME="$HERE"
 export GRAPHITEN_UNIQUE=0
-exec python3 "$HERE/usr-share-mogged-notes/main.py" "$@"
+exec python3 "$HERE/usr-share-graphiten/main.py" "$@"
