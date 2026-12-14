@@ -5,6 +5,8 @@
 Минималистичный редактор заметок для GNOME: GTK 4 + Libadwaita, Python 3.
 Ни сети, ни аккаунтов, ни лишних движений: список заметок слева, текст справа.
 
+*English version: [ENREADME.md](ENREADME.md).*
+
 > **«1.0.0» здесь — не версия, а часть названия.** Это имя продукта
 > `Graphiten 1.0.0`, а не номер релиза.
 >
@@ -88,7 +90,8 @@ sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1
 
 ```
 Graphiten 1.0.0/
-├── README.md                    ← этот файл
+├── README.md                    ← этот файл (RU)
+├── ENREADME.md                  ← английская версия
 ├── README.txt                   ← исходное описание релиза
 ├── run.sh                       ← запуск из папки (данные внутри папки)
 ├── install-local.sh             ← установка в ~/.local
