@@ -5,9 +5,8 @@
 
 > **«1.0.0» здесь — не версия, а часть названия.** Это имя продукта
 > `Graphiten 1.0.0`, а не номер релиза. Отдельная, самая простая точка истории
-> Graphiten: текущий проект — например [graphiten-for-mogen-os]
-> (https://github.com/project-bagroviy/graphiten-for-mogen-os) — развился
-> дальше, а этот репозиторий зафиксирован как есть.
+> Graphiten: текущий проект — [graphiten-for-mogen-os](https://github.com/project-bagroviy/graphiten-for-mogen-os) —
+> развился дальше, а этот репозиторий зафиксирован как есть.
 
 ## Что это
 
