@@ -15,6 +15,14 @@ No network, no accounts, no fuss: the note list on the left, the text on the rig
 > and moves toward simplicity. The advanced branch is
 > [graphiten-for-mogen-os](https://github.com/project-bagroviy/graphiten-for-mogen-os);
 > this one is "Graphiten 1.0.0": few buttons, few settings, nothing extra.
+>
+> **This is not frozen and not abandoned.** Stopping the growth is exactly the
+> minimalism this branch exists for: "nothing personal, nothing extra". The
+> project is **active**: fixes and small improvements keep shipping, while
+> anything that would add buttons, windows or settings does not land here —
+> that is what the advanced branch above is for. "1.0.0" is not an end point
+> but a standing principle: the editor stays the way it is pleasant to open and
+> start typing in.
 
 ## What it is
 
