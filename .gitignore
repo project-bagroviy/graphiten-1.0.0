@@ -1,0 +1,8 @@
+# кэш Python
+__pycache__/
+*.pyc
+
+# данные запуска из папки (run.sh создаёт рядом)
+data/
+config/
+cache/
